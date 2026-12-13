@@ -29,7 +29,7 @@ class Movie(models.Model):
 class Book(models.Model):
     author = models.CharField(max_length=100)
     title = models.CharField(max_length=200, unique=True)
-    published_year = models.SmallIntegerField(validators=[MinValueValidator(1500), MaxValueValidator(2100)])
+    published_year = models.SmallIntegerField(validators=[MinValueValidator(-10000), MaxValueValidator(2100)])
     date_finished = models.DateField()
     rating = models.SmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(10)])
     number_of_pages = models.SmallIntegerField(validators=[MinValueValidator(1)])

@@ -68,7 +68,7 @@ class BookForm(forms.ModelForm):
             }),
             'published_year': forms.NumberInput(attrs={
                 'class': 'form-control',
-                'min': 1500,
+                'min': -10000,
                 'max': 2099 
             }),
             'date_finished': forms.DateInput(format='%Y-%m-%d', attrs={
