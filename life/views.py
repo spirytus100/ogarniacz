@@ -205,9 +205,9 @@ def learning_dashboard(request):
     category_mapping = {
         'Język rosyjski': 'russian',
         'Język angielski': 'english',
-        'Czytanie': 'reading',
+        'Literatura': 'reading',
         'Pisanie': 'writing',
-        'Krytyka literacka': 'criticism'
+        'Filozofia i krytyka': 'criticism'
     }
 
     active_goals = ActivityGoal.objects.filter(
@@ -261,21 +261,21 @@ def learning_dashboard(request):
     # --------------------------------------------------------
     
     # a) Wygenerowanie ostatnich 30 dni chronologicznie (od najstarszego do dziś)
-    last_30_days = [today - datetime.timedelta(days=i) for i in range(29, -1, -1)]
-    chart_labels = [day.strftime("%d.%m") for day in last_30_days]
+    last_90_days = [today - datetime.timedelta(days=i) for i in range(89, -1, -1)]
+    chart_labels = [day.strftime("%d.%m") for day in last_90_days]
     
     # Słownik do szybkiego wyszukiwania indeksu dnia w liście
-    date_to_index = {day: index for index, day in enumerate(last_30_days)}
+    date_to_index = {day: index for index, day in enumerate(last_90_days)}
     
     # Lista przedmiotów do uwzględnienia na wykresie
     chart_subjects = list(category_mapping.keys())
     
     # Przygotowanie pustej struktury danych: każdy przedmiot ma listę 30 zer
-    chart_data_by_subject = {subject: [0] * 30 for subject in chart_subjects}
+    chart_data_by_subject = {subject: [0] * 90 for subject in chart_subjects}
     
     # b) Pobranie pogrupowanych danych z bazy (tylko 1 zapytanie!)
     # Pobieramy datę, nazwę kategorii i sumę czasu, a następnie filtrujemy z ostatnich 30 dni
-    start_date_chart = last_30_days[0]
+    start_date_chart = last_90_days[0]
     grouped_activities = Activity.objects.filter(
         date__gte=start_date_chart,
         date__lte=today,
@@ -298,9 +298,9 @@ def learning_dashboard(request):
     subject_colors = {
         'Język angielski':   {'bg': 'rgba(53, 162, 235, 0.75)', 'border': 'rgba(53, 162, 235, 1)'},   # Wyrazisty błękit
         'Język rosyjski':    {'bg': 'rgba(255, 127, 80, 0.75)',  'border': 'rgba(255, 127, 80, 1)'},   # Ciepły koralowy / pomarańczowy (zamiast gryzącego czerwonego)
-        'Czytanie':          {'bg': 'rgba(75, 192, 122, 0.75)',  'border': 'rgba(75, 192, 122, 1)'},   # Miętowa zieleń (świetnie kontrastuje z błękitem i pomarańczem)
+        'Literatura':          {'bg': 'rgba(75, 192, 122, 0.75)',  'border': 'rgba(75, 192, 122, 1)'},   # Miętowa zieleń (świetnie kontrastuje z błękitem i pomarańczem)
         'Pisanie':           {'bg': 'rgba(255, 205, 86, 0.75)',  'border': 'rgba(255, 205, 86, 1)'},   # Stonowany złoty żółty (czytelny, nie oślepia)
-        'Krytyka literacka': {'bg': 'rgba(168, 85, 247, 0.75)',  'border': 'rgba(168, 85, 247, 1)'}   # Głęboki fiolet / purpura
+        'Filozofia i krytyka': {'bg': 'rgba(168, 85, 247, 0.75)',  'border': 'rgba(168, 85, 247, 1)'}   # Głęboki fiolet / purpura
     }
     
     # e) Formatowanie datasets dla Chart.js
