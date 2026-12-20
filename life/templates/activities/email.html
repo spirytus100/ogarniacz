@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Podsumowanie tygodnia nauki</title>
+</head>
+<body style="margin: 0; padding: 0; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f1f5f9; padding: 32px 16px;">
+    <tr>
+      <td align="center">
+        <!-- Główna karta -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width: 600px; background-color: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);">
+          
+          <!-- Nagłówek -->
+          <tr>
+            <td style="background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%); background-color: #4f46e5; padding: 32px 28px; text-align: center;">
+              <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #e0e7ff;">
+                Cotygodniowy raport
+              </p>
+              <h1 style="margin: 0 0 12px 0; font-size: 24px; font-weight: 700; color: #ffffff;">
+                📚 Podsumowanie nauki
+              </h1>
+              <span style="display: inline-block; background-color: rgba(255, 255, 255, 0.18); color: #ffffff; font-size: 13px; font-weight: 500; padding: 6px 14px; border-radius: 999px;">
+                {{ start_date|date:"d.m.Y" }} – {{ end_date|date:"d.m.Y" }}
+              </span>
+            </td>
+          </tr>
+
+          <!-- Główna statystyka -->
+          <tr>
+            <td style="padding: 28px 28px 16px 28px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px;">
+                <tr>
+                  <td style="padding: 20px; text-align: center;">
+                    <p style="margin: 0 0 6px 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b;">
+                      Łączny czas w tym tygodniu
+                    </p>
+                    <p style="margin: 0; font-size: 32px; font-weight: 800; color: #4f46e5;">
+                      {{ total_duration_str }}
+                    </p>
+                    <p style="margin: 6px 0 0 0; font-size: 13px; color: #94a3b8;">
+                      ({{ total_minutes }} min)
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Czas według kategorii -->
+          <tr>
+            <td style="padding: 12px 28px 24px 28px;">
+              <h2 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+                ⏱️ Czas według kategorii
+              </h2>
+
+              {% if categories %}
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                  {% for cat in categories %}
+                  <tr>
+                    <td style="padding-bottom: 14px;">
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                        <tr>
+                          <td style="font-size: 14px; font-weight: 600; color: #1e293b;">
+                            {{ cat.name }}
+                          </td>
+                          <td align="right" style="font-size: 14px; font-weight: 600; color: #475569;">
+                            {{ cat.duration_str }} <span style="font-weight: 400; color: #94a3b8;">({{ cat.share_percent }}%)</span>
+                          </td>
+                        </tr>
+                      </table>
+                      <!-- Pasek udziału -->
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 6px; background-color: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden;">
+                        <tr>
+                          <td width="{{ cat.bar_width }}%" style="background-color: #4f46e5; height: 8px; border-radius: 999px; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                          <td></td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </table>
+              {% else %}
+                <p style="margin: 0; font-size: 14px; color: #64748b; background-color: #f8fafc; padding: 14px; border-radius: 8px; text-align: center;">
+                  Brak zapisanych aktywności w tym tygodniu. Nowy tydzień to nowa szansa! 💪
+                </p>
+              {% endif %}
+            </td>
+          </tr>
+
+          <!-- Aktywne cele -->
+          {% if goals %}
+          <tr>
+            <td style="padding: 0 28px 28px 28px;">
+              <h2 style="margin: 0 0 16px 0; font-size: 16px; font-weight: 700; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px;">
+                🎯 Postęp aktywnych celów
+              </h2>
+
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                {% for goal in goals %}
+                <tr>
+                  <td style="padding-bottom: 14px;">
+                    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px;">
+                      <tr>
+                        <td>
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                            <tr>
+                              <td style="font-size: 14px; font-weight: 700; color: #0f172a;">
+                                {% if goal.is_completed %}✅ {% endif %}{{ goal.activity_name }}
+                              </td>
+                              <td align="right" style="font-size: 13px; font-weight: 700; color: {% if goal.is_completed %}#059669{% else %}#4f46e5{% endif %};">
+                                {{ goal.percent }}%
+                              </td>
+                            </tr>
+                          </table>
+
+                          {% if goal.description %}
+                          <p style="margin: 4px 0 0 0; font-size: 13px; color: #64748b;">
+                            {{ goal.description }}
+                          </p>
+                          {% endif %}
+
+                          <!-- Pasek postępu celu -->
+                          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top: 10px; background-color: #e2e8f0; border-radius: 999px; height: 8px; overflow: hidden;">
+                            <tr>
+                              <td width="{{ goal.bar_width }}%" style="background-color: {% if goal.is_completed %}#10b981{% else %}#3b82f6{% endif %}; height: 8px; border-radius: 999px; font-size: 1px; line-height: 1px;">&nbsp;</td>
+                              <td></td>
+                            </tr>
+                          </table>
+
+                          <p style="margin: 8px 0 0 0; font-size: 12px; color: #64748b;">
+                            Postęp: <strong>{{ goal.progress_str }}</strong> z {{ goal.goal_str }} &bull; Termin: {{ goal.end_date|date:"d.m.Y" }}
+                          </p>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                {% endfor %}
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+
+          <!-- Stopka -->
+          <tr>
+            <td style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 28px; text-align: center;">
+              <p style="margin: 0; font-size: 13px; color: #64748b;">
+                Powodzenia i wytrwałości w kolejnym tygodniu nauki! 🚀
+              </p>
+              <p style="margin: 6px 0 0 0; font-size: 11px; color: #94a3b8;">
+                Wiadomość wygenerowana automatycznie przez aplikację Ogarniacz.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

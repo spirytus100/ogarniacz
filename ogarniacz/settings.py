@@ -151,6 +151,13 @@ LOGOUT_REDIRECT_URL = 'login'
 CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
 CRISPY_TEMPLATE_PACK = "bootstrap5"
 
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.environ.get('EMAIL_HOST')
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.environ.get('EMAIL_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_PASSWORD')
+
 CONSTANCE_BACKEND = 'constance.backends.database.DatabaseBackend'
 CONSTANCE_CONFIG = {
     'CURRENT_DAILY_WORD': ('', 'Current daily word'),
@@ -160,4 +167,6 @@ CONSTANCE_CONFIG = {
     'RETIREMENT_CAPITAL_ZUS': (0, 'ZUS retirement capital'),
     'PROJECTED_PENSION_ZUS': (4995.81, 'Projected pension amount'),
     'LIFE_EXPECTANCY': (420, 'Life expectancy in months after 2050'),
+    'EMAIL_RECIPIENT': ('me@example.com', 'Weekly email recipient'),
+    'DEFAULT_FROM_EMAIL': ('noreply@example.com', 'Weekly email sender'),
 }
