@@ -96,7 +96,7 @@ def edit_learning(request, pk):
 
         if form.is_valid():
             a = form.save()
-            return redirect('learning_dashboard')
+            return redirect('dashboard:index')
         else:
             add_errors_to_messages(request, form)
     else:
@@ -112,7 +112,7 @@ def new_learning(request):
 
         if form.is_valid():
             activity = form.save()
-            return redirect('learning_dashboard')
+            return redirect('dashboard:index')
         else:
             add_errors_to_messages(request, form)
     else:
@@ -127,7 +127,7 @@ def delete_learning(request, pk):
 
     if request.method == "POST":
         activity.delete()
-        return redirect('learning_dashboard')
+        return redirect('dashboard:index')
 
     context = {'activity': activity}
     return render(request, "activities/confirm_delete.html", context)

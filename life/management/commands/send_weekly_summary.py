@@ -5,6 +5,7 @@ from django.core.management.base import BaseCommand
 from django.db.models import Sum
 from django.template.loader import render_to_string
 from django.utils import timezone
+from email.utils import formataddr
 
 from life.models import Activity, ActivityGoal
 import constance
@@ -25,8 +26,10 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         recipient = constance.config.EMAIL_RECIPIENT
-        end_date = timezone.localdate()
-        start_date = end_date - timedelta(days=6)
+        today = timezone.localdate()
+        days_since_saturday = (today.weekday() + 2) % 7 or 7
+        end_date = today - timedelta(days=days_since_saturday)  # ostatnia zakończona sobota
+        start_date = end_date - timedelta(days=6)               # poprzedzająca ją niedziela
 
         # 1. Pobranie aktywności i podsumowanie po kategorii
         weekly_activities = Activity.objects.filter(
@@ -128,7 +131,7 @@ class Command(BaseCommand):
 
         # 5. Wysyłka maila
         subject = f"Podsumowanie nauki ({start_date.strftime('%d.%m')} - {end_date.strftime('%d.%m.%Y')})"
-        from_email = constance.config.DEFAULT_FROM_EMAIL
+        from_email = formataddr(("Ogarniacz", constance.config.DEFAULT_FROM_EMAIL))
 
         msg = EmailMultiAlternatives(
             subject=subject,
