@@ -10,7 +10,8 @@
 <form method="post" onsubmit="return confirm('Czy na pewno chcesz nadpisać cały budżet?');">
     {% csrf_token %}
     <div class="table-responsive shadow-sm rounded">
-        <table class="table table-sm table-hover table-bordered align-middle mb-0 bg-white">
+        <!-- Dodano id="budget-table" -->
+        <table id="budget-table" class="table table-sm table-hover table-bordered align-middle mb-0 bg-white">
             <thead class="table-dark">
                 <tr>
                     <th scope="col" style="width: 50%;">Kategoria wydatku</th>
@@ -39,6 +40,15 @@
                 </tr>
                 {% endfor %}
             </tbody>
+            <!-- Nowa sekcja stopki tabeli wyświetlająca sumę -->
+            <tfoot class="table-dark fw-bold">
+                <tr>
+                    <td>Suma całkowita:</td>
+                    <td>
+                        <span id="total-sum" class="fs-6 text-light">0,00</span> zł
+                    </td>
+                </tr>
+            </tfoot>
         </table>
     </div>
     <div class="mt-3 text-end">
@@ -46,4 +56,43 @@
         <button type="submit" class="btn btn-primary px-4">Zapisz budżet</button>
     </div>
 </form>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const table = document.getElementById('budget-table');
+    const totalElement = document.getElementById('total-sum');
+    // Pobieramy wszystkie widoczne pola input wewnątrz tbody
+    const inputs = table.querySelectorAll('tbody input:not([type="hidden"])');
+
+    function calculateTotal() {
+        let sum = 0;
+
+        inputs.forEach(input => {
+            // Zamieniamy ewentualny przecinek na kropkę, aby parseFloat poprawnie odczytał ułamki
+            const rawValue = input.value.replace(',', '.').trim();
+            const value = parseFloat(rawValue);
+
+            if (!isNaN(value)) {
+                sum += value;
+            }
+        });
+
+        // Formatujemy wynik do 2 miejsc po przecinku w polskim zapisie (np. 1 250,50)
+        totalElement.textContent = sum.toLocaleString('pl-PL', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Nasłuchujemy zdarzenia 'input' (reaguje od razu po wpisaniu cyfry, wklejeniu lub kliknięciu strzałek)
+    inputs.forEach(input => {
+        input.addEventListener('input', calculateTotal);
+    });
+
+    // Wywołujemy funkcję od razu po załadowaniu strony (przydatne przy edycji już istniejącego budżetu)
+    calculateTotal();
+});
+</script>
 {% endblock %}
